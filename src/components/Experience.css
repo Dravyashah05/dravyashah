@@ -1,0 +1,147 @@
+.exp-section {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 100px 0;
+  border-top: 1px solid var(--border);
+}
+
+.exp-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.exp-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.exp-label::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--accent-warm);
+  flex-shrink: 0;
+}
+
+.exp-title {
+  font-size: clamp(28px, 3.5vw, 44px);
+  color: var(--text-strong);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.exp-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.exp-card:hover {
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.12);
+  border-color: var(--accent);
+}
+
+.exp-card-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.exp-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(122, 181, 92, 0.1);
+  padding: 10px;
+}
+
+.exp-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.exp-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.exp-date {
+  color: var(--accent-alt);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.exp-role {
+  font-size: 22px;
+  color: var(--text-strong);
+  line-height: 1.05;
+  margin: 10px 0 0;
+}
+
+.exp-desc {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 14px 0 0;
+}
+
+@media (max-width: 980px) {
+  .exp-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .exp-section {
+    width: min(100% - 28px, 1180px);
+    padding: 72px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .exp-section {
+    padding: 56px 0;
+  }
+
+  .exp-card {
+    padding: 18px;
+  }
+
+  .exp-card-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exp-icon {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+  }
+
+  .exp-role {
+    font-size: 19px;
+  }
+
+  .exp-desc {
+    font-size: 14px;
+  }
+}
+

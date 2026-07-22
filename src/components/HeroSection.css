@@ -1,0 +1,336 @@
+.hero-section {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ============================
+   Mesh gradient background
+   ============================ */
+.hero-mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, color-mix(in srgb, var(--accent-warm) 10%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, color-mix(in srgb, var(--accent) 8%, transparent) 0%, transparent 50%);
+}
+
+/* ============================
+   Inner layout
+   ============================ */
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: min(720px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ============================
+   Scroll entrance animation
+   ============================ */
+.hero-section .hero-copy > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-section--visible .hero-copy > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-section--visible .hero-status {
+  transition-delay: 0s;
+}
+
+.hero-section--visible .hero-heading {
+  transition-delay: 0.15s;
+}
+
+.hero-section--visible .hero-role {
+  transition-delay: 0.3s;
+}
+
+.hero-section--visible .hero-bio {
+  transition-delay: 0.45s;
+}
+
+.hero-section--visible .hero-actions {
+  transition-delay: 0.55s;
+}
+
+.hero-section--visible .hero-scroll {
+  opacity: 1;
+  transition: opacity 0.8s ease 0.8s;
+}
+
+.hero-scroll {
+  opacity: 0;
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  margin-bottom: 24px;
+}
+
+.hero-status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: statusPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.hero-status__text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ============================
+   Heading
+   ============================ */
+.hero-heading {
+  display: block;
+  margin: 0;
+}
+
+.hero-heading__greeting {
+  display: block;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.hero-heading__name {
+  display: block;
+  font-size: clamp(48px, 9vw, 100px);
+  font-weight: 900;
+  line-height: 1.29;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-warm) 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 6s ease-in-out infinite alternate;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ============================
+   Role tagline
+   ============================ */
+.hero-role {
+  margin-top: 8px;
+}
+
+.hero-role__text {
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+/* ============================
+   Bio
+   ============================ */
+.hero-bio {
+  color: var(--text-muted);
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 580px;
+  margin-top: 20px;
+}
+
+/* ============================
+   CTA Buttons
+   ============================ */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+  justify-content: center;
+}
+
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  padding: 0 24px;
+  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
+.hero-actions a:hover {
+  transform: translateY(-3px);
+}
+
+.primary-action {
+  background: var(--text-strong);
+  color: var(--bg) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+}
+
+.primary-action:hover {
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.3);
+}
+
+.secondary-action {
+  border: 1.5px solid var(--border);
+  color: var(--text-strong);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.secondary-action:hover {
+  border-color: var(--accent);
+  background: var(--surface-soft);
+  box-shadow: 0 4px 16px rgba(15, 118, 110, 0.12);
+}
+
+/* ============================
+   Scroll indicator
+   ============================ */
+.hero-scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 1;
+}
+
+.hero-scroll__text {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+.hero-scroll__arrow {
+  color: var(--text-muted);
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* ============================
+   Responsive
+   ============================ */
+@media (max-width: 680px) {
+  .hero-inner {
+    width: min(100% - 28px, 720px);
+    padding-bottom: 40px;
+  }
+
+  .hero-bio {
+    font-size: 17px;
+  }
+
+  .hero-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-scroll {
+    bottom: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-inner {
+    padding-bottom: 32px;
+  }
+
+  .hero-status {
+    padding: 4px 12px;
+  }
+
+  .hero-status__text {
+    font-size: 11px;
+  }
+
+  .hero-heading__greeting {
+    font-size: 16px;
+  }
+
+  .hero-role__text {
+    font-size: 18px;
+  }
+
+  .hero-bio {
+    font-size: 15px;
+    margin-top: 14px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .hero-actions a {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 0 20px;
+  }
+
+  .hero-scroll {
+    bottom: 10px;
+  }
+
+  .hero-scroll__text {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-heading__name {
+    font-size: clamp(34px, 12vw, 48px);
+  }
+
+  .hero-bio {
+    font-size: 14px;
+  }
+}

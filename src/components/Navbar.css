@@ -1,0 +1,439 @@
+/* =====================================
+   Navbar – Premium Glass Nav with Mobile Drawer
+   ===================================== */
+
+.site-nav {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 14px 24px;
+  border-radius: 16px;
+  transition:
+    background 0.4s ease,
+    backdrop-filter 0.4s ease,
+    box-shadow 0.4s ease,
+    padding 0.3s ease,
+    border-color 0.4s ease,
+    border-radius 0.3s ease;
+  border: 1px solid transparent;
+}
+
+/* Entrance animation */
+.site-nav--loaded {
+  animation: navSlideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes navSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrolled state — enhanced glassmorphism with rounded pill */
+.site-nav--scrolled {
+  background: rgba(248, 250, 252, 0.82);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow:
+    0 1px 0 rgba(15, 23, 42, 0.04),
+    0 8px 32px rgba(15, 23, 42, 0.08);
+  padding: 10px 24px;
+  border-color: rgba(15, 23, 42, 0.06);
+  border-radius: 14px;
+}
+
+/* =====================================
+   Brand
+   ===================================== */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--text-strong);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent), #0d9488);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+}
+
+.brand:hover .brand__icon {
+  transform: rotate(-8deg) scale(1.08);
+  box-shadow: 0 4px 16px rgba(15, 118, 110, 0.35);
+}
+
+.brand__text {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.brand__highlight {
+  color: var(--accent);
+}
+
+/* =====================================
+   Desktop Nav Links
+   ===================================== */
+
+.nav-links--desktop {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-links--desktop a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 14px;
+  text-decoration: none;
+  transition:
+    color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease;
+  background: transparent;
+}
+
+.nav-links--desktop a:hover {
+  color: var(--text-strong);
+  background: var(--surface-soft);
+}
+
+/* Active link */
+.nav-link--active {
+  color: var(--accent) !important;
+  background: rgba(15, 118, 110, 0.08) !important;
+}
+
+/* Dot indicator */
+.nav-link__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-links--desktop a:hover .nav-link__dot,
+.nav-link--active .nav-link__dot {
+  opacity: 0.6;
+  transform: scale(1);
+}
+
+.nav-link__label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Underline that slides on hover */
+.nav-link__underline {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-links--desktop a:hover .nav-link__underline {
+  width: calc(100% - 24px);
+}
+
+.nav-link--active .nav-link__underline {
+  width: calc(100% - 24px) !important;
+  background: var(--accent-warm);
+}
+
+/* =====================================
+   Resume Button
+   ===================================== */
+
+.nav-resume-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px;
+  padding: 7px 16px !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  color: var(--text-strong) !important;
+  background: rgba(255, 255, 255, 0.6) !important;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+.nav-resume-btn:hover {
+  border-color: var(--accent) !important;
+  background: rgba(15, 118, 110, 0.08) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+}
+
+/* =====================================
+   Hamburger Button
+   ===================================== */
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease;
+  position: relative;
+  z-index: 102;
+}
+
+.nav-hamburger:hover {
+  background: var(--surface-soft);
+}
+
+.nav-hamburger__line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text-strong);
+  border-radius: 2px;
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease,
+    width 0.3s ease;
+  transform-origin: center;
+}
+
+/* Hamburger -> X animation */
+.nav-hamburger--open .nav-hamburger__line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+  width: 22px;
+}
+
+.nav-hamburger--open .nav-hamburger__line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav-hamburger--open .nav-hamburger__line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  width: 22px;
+}
+
+/* When menu is open, dim the navbar */
+.site-nav--menu-open {
+  background: rgba(248, 250, 252, 0.95) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+/* =====================================
+   Mobile Overlay
+   ===================================== */
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  background: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.nav-overlay--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =====================================
+   Mobile Drawer
+   ===================================== */
+
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 99;
+  width: min(320px, 80vw);
+  height: 100dvh;
+  background: rgba(248, 250, 252, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: -8px 0 40px rgba(15, 23, 42, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 100px 28px 32px;
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.nav-drawer--open {
+  transform: translateX(0);
+}
+
+.nav-drawer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nav-drawer__link:hover {
+  background: var(--surface-soft);
+  transform: translateX(4px);
+}
+
+.nav-drawer__link--active {
+  color: var(--accent) !important;
+  background: rgba(15, 118, 110, 0.08);
+}
+
+.nav-drawer__link-arrow {
+  font-size: 20px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.nav-drawer__link:hover .nav-drawer__link-arrow,
+.nav-drawer__link--active .nav-drawer__link-arrow {
+  opacity: 0.5;
+  transform: translateX(0);
+}
+
+.nav-drawer__resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-strong);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nav-drawer__resume:hover {
+  border-color: var(--accent);
+  background: rgba(15, 118, 110, 0.06);
+  transform: translateY(-1px);
+}
+
+.nav-drawer__footer {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.nav-drawer__footer p {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* =====================================
+   Responsive – Show hamburger on mobile
+   ===================================== */
+
+@media (max-width: 768px) {
+  .nav-links--desktop {
+    display: none;
+  }
+
+  .nav-hamburger {
+    display: flex;
+  }
+
+  .site-nav {
+    width: min(calc(100% - 28px), 1180px);
+    padding: 12px 18px;
+    border-radius: 12px;
+    top: 12px;
+  }
+
+  .site-nav--scrolled {
+    padding: 10px 18px;
+    border-radius: 12px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .nav-drawer {
+    width: 100vw;
+    padding: 90px 20px 24px;
+  }
+}
+
